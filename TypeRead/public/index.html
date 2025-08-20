@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TypeRead - Practice typing with your PDFs">
+    <title>TypeRead — Practice typing from your PDFs</title>
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/app.css">
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>TypeRead</h1>
+            <div class="controls">
+                <button id="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌓</span>
+                </button>
+                <select id="language-selector" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Views will be rendered here -->
+            <div id="upload-view" class="view active">
+                <div class="upload-container">
+                    <div class="drop-zone" id="drop-zone">
+                        <input type="file" id="file-input" accept=".pdf" hidden>
+                        <div class="upload-icon">📄</div>
+                        <p id="upload-instructions">Drag & drop a PDF here or</p>
+                        <button id="upload-btn" class="btn primary">Choose a file</button>
+                        <div class="progress-container" hidden>
+                            <progress id="parse-progress" value="0" max="100"></progress>
+                            <p id="progress-text">Parsing PDF...</p>
+                        </div>
+                    </div>
+                    <p class="privacy-note">
+                        <small>Your file never leaves your device.</small>
+                    </p>
+                </div>
+            </div>
+
+            <div id="practice-view" class="view" hidden>
+                <div class="metrics-bar">
+                    <div class="metric">
+                        <span class="metric-label">WPM</span>
+                        <span id="wpm" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Accuracy</span>
+                        <span id="accuracy" class="metric-value">100%</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Errors</span>
+                        <span id="errors" class="metric-value">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Time</span>
+                        <span id="time" class="metric-value">0:00</span>
+                    </div>
+                </div>
+
+                <div class="typing-container">
+                    <div id="text-display" class="text-display" dir="auto"></div>
+                    <div class="input-container">
+                        <input type="text" id="typing-input" class="typing-input" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
+                        <button id="repeat-btn" class="control-btn" aria-label="Repeat chunk">
+                            <span>↺</span>
+                        </button>
+                        <button id="skip-btn" class="control-btn" aria-label="Skip chunk">
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="progress-view" class="view" hidden>
+                <h2>Your Progress</h2>
+                <div id="progress-stats" class="stats-container">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+                <div class="chart-container">
+                    <canvas id="progress-chart"></canvas>
+                </div>
+                <button id="back-to-practice" class="btn primary">Back to Practice</button>
+                <button id="new-document" class="btn secondary">New Document</button>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <button id="help-btn" class="icon-btn" aria-label="Help">?</button>
+            <button id="progress-btn" class="icon-btn" aria-label="View progress">📊</button>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal" hidden>
+        <div class="modal-content">
+            <h2>Keyboard Shortcuts</h2>
+            <ul class="shortcuts-list">
+                <li><kbd>Esc</kbd> - Pause/Resume</li>
+                <li><kbd>Tab</kbd> - Skip current chunk</li>
+                <li><kbd>Space</kbd> - Next chunk (at end of current chunk)</li>
+                <li><kbd>?</kbd> - Toggle this help</li>
+            </ul>
+            <button id="close-help" class="btn primary">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="/scripts/i18n.js" type="module"></script>
+    <script src="/scripts/pdfService.js" type="module"></script>
+    <script src="/scripts/textService.js" type="module"></script>
+    <script src="/scripts/typingEngine.js" type="module"></script>
+    <script src="/scripts/storageService.js" type="module"></script>
+    <script src="/scripts/ui.js" type="module"></script>
+    <script src="/scripts/main.js" type="module"></script>
+</body>
+</html>

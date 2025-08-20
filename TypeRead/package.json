@@ -1,0 +1,31 @@
+{
+  "name": "typeread",
+  "version": "1.0.0",
+  "description": "A client-side typing practice application using PDFs",
+  "main": "public/scripts/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "python server.py",
+    "build": "node build.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "typing",
+    "pdf",
+    "practice",
+    "pwa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "terser": "^5.15.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11",
+    "maintained node versions"
+  ]
+}
