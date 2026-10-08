@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Notepad // Terminal Edition with Local Repo Covers (A5)</title>
+  <!-- Google Fonts: IBM Plex Sans + JetBrains Mono + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. GLOBAL RESET & CSS THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Shared Millimeter Dimensions */
+      --page-width: 148mm;
+      --page-height: 210mm;
+      --page-padding-top: 8mm;
+      --page-padding-bottom: 8mm;
+      --page-padding-left: 9mm;
+      --page-padding-right: 9mm;
+      --ruled-spacing: 7.8mm;
+
+      /* Terminal Window Control Dots */
+      --dot-red: #ff5f56;
+      --dot-yellow: #ffbd2e;
+      --dot-green: #27c93f;
+
+      /* Common White Ruled Canvas */
+      --canvas-bg: #ffffff;
+      --ruled-line: #e2e8f0;
+      --canvas-border: #cbd5e1;
+
+      /* Screen Desk HUD Theme */
+      --hud-bg: rgba(11, 17, 32, 0.94);
+
+      /* Colors from Reference Covers */
+      --cover-bg: #0d1117;
+      --cover-card-bg: #161b22;
+      --cover-border: #30363d;
+      --cover-text-muted: #8b949e;
+      --cover-text-main: #e6edf3;
+      --cover-accent-green: #39d353;
+      --cover-accent-blue: #58a6ff;
+      --cover-accent-purple: #a855f7;
+    }
+
+    /* DEFAULT: DARK TERMINAL THEME */
+    body, body[data-theme="dark"] {
+      --desk-bg: #050811;
+      --terminal-bg: #0b1120;
+      --terminal-border: #1e2a3c;
+      --card-bg: #0f172a;
+      --card-border: #1e2a3c;
+      --header-title: #ffffff;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --cmd-prompt: #10b981;
+      --cmd-code: #ffffff;
+      --branch-color: #2dd4bf;
+      --date-border: #cbd5e1;
+      --date-bg: #ffffff;
+      --pill-bg: #131d31;
+      --pill-border: #283548;
+      --pill-text: #e2e8f0;
+      --scroll-track: #1e293b;
+      --scroll-thumb: #e2e8f0;
+      --squircle-bg: #111827;
+      --squircle-border: #1f293d;
+      --squircle-text: #ffffff;
+      --dir-text: #94a3b8;
+      --dir-prompt: #2dd4bf;
+
+      /* Ruled Canvas */
+      --ruled-line: #e2e8f0;
+      --canvas-border: #cbd5e1;
+
+      /* Covers */
+      --cover-bg: #0d1117;
+      --cover-card-bg: #161b22;
+      --cover-border: #30363d;
+      --cover-text-muted: #8b949e;
+      --cover-text-main: #e6edf3;
+      --cover-accent-green: #39d353;
+      --cover-accent-blue: #58a6ff;
+      --cover-accent-purple: #a855f7;
+      --avatar-border: rgba(255, 255, 255, 0.22);
+      --tech-pill-bg: #161b22;
+      --status-pill-bg: rgba(56, 189, 248, 0.08);
+      --status-pill-border: rgba(56, 189, 248, 0.28);
+      --status-pill-text: #7dd3fc;
+    }
+
+    /* LIGHT PAPER THEME */
+    body[data-theme="light"] {
+      --desk-bg: #0f172a;
+      --terminal-bg: #f8f7f4;
+      --terminal-border: #1e293b;
+      --card-bg: #ffffff;
+      --card-border: #d1d5db;
+      --header-title: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --cmd-prompt: #059669;
+      --cmd-code: #0f172a;
+      --branch-color: #0f172a;
+      --date-border: #cbd5e1;
+      --date-bg: #ffffff;
+      --pill-bg: #f1f5f9;
+      --pill-border: #cbd5e1;
+      --pill-text: #0f172a;
+      --scroll-track: #e2e8f0;
+      --scroll-thumb: #64748b;
+      --squircle-bg: #0f172a;
+      --squircle-border: #0f172a;
+      --squircle-text: #ffffff;
+      --dir-text: #475569;
+      --dir-prompt: #10b981;
+
+      /* Ruled Canvas */
+      --ruled-line: #e2e8f0;
+      --canvas-border: #cbd5e1;
+
+      /* Covers */
+      --cover-bg: #f8f7f4;
+      --cover-card-bg: #ffffff;
+      --cover-border: #cbd5e1;
+      --cover-text-muted: #64748b;
+      --cover-text-main: #0f172a;
+      --cover-accent-green: #059669;
+      --cover-accent-blue: #2563eb;
+      --cover-accent-purple: #7c3aed;
+      --avatar-border: rgba(15, 23, 42, 0.15);
+      --tech-pill-bg: #f1f5f9;
+      --status-pill-bg: rgba(14, 165, 233, 0.1);
+      --status-pill-border: rgba(14, 165, 233, 0.3);
+      --status-pill-text: #0284c7;
+    }
+
+    /* PINK CYBER SAKURA THEME */
+    body[data-theme="pink"] {
+      --desk-bg: #140917;
+      --terminal-bg: #1b0d20;
+      --terminal-border: #4d1c44;
+      --card-bg: #26122b;
+      --card-border: #5c2050;
+      --header-title: #ffffff;
+      --text-main: #fdf2f8;
+      --text-muted: #d8a4c8;
+      --text-subtle: #a86c96;
+      --cmd-prompt: #ff2a8d;
+      --cmd-code: #ffffff;
+      --branch-color: #f472b6;
+      --date-border: #ec4899;
+      --date-bg: #ffffff;
+      --pill-bg: #381434;
+      --pill-border: #6d2460;
+      --pill-text: #fbcfe8;
+      --scroll-track: #2e102b;
+      --scroll-thumb: #ff2a8d;
+      --squircle-bg: #351030;
+      --squircle-border: #ff2a8d;
+      --squircle-text: #ff66b2;
+      --dir-text: #d8a4c8;
+      --dir-prompt: #ff2a8d;
+
+      /* Ruled Canvas in Pink Theme */
+      --ruled-line: #fbcfe8;
+      --canvas-border: #f472b6;
+
+      /* Covers in Pink Theme */
+      --cover-bg: #150818;
+      --cover-card-bg: #220f26;
+      --cover-border: #4d1c44;
+      --cover-text-muted: #d8a4c8;
+      --cover-text-main: #fdf2f8;
+      --cover-accent-green: #ff2a8d;
+      --cover-accent-blue: #f472b6;
+      --cover-accent-purple: #c084fc;
+      --avatar-border: rgba(244, 114, 182, 0.5);
+      --tech-pill-bg: #25102a;
+      --status-pill-bg: rgba(244, 114, 182, 0.15);
+      --status-pill-border: rgba(244, 114, 182, 0.45);
+      --status-pill-text: #f472b6;
+    }
+
+    /* LIGHT PINK / PASTEL SAKURA THEME */
+    body[data-theme="light-pink"] {
+      --desk-bg: #201320;
+      --terminal-bg: #fff5f8;
+      --terminal-border: #f472b6;
+      --card-bg: #ffffff;
+      --card-border: #fbcfe8;
+      --header-title: #701a47;
+      --text-main: #701a47;
+      --text-muted: #9d4872;
+      --text-subtle: #be6b94;
+      --cmd-prompt: #db2777;
+      --cmd-code: #701a47;
+      --branch-color: #db2777;
+      --date-border: #f472b6;
+      --date-bg: #ffffff;
+      --pill-bg: #fdf2f8;
+      --pill-border: #fbcfe8;
+      --pill-text: #db2777;
+      --scroll-track: #fce7f3;
+      --scroll-thumb: #f472b6;
+      --squircle-bg: #fdf2f8;
+      --squircle-border: #f472b6;
+      --squircle-text: #db2777;
+      --dir-text: #9d4872;
+      --dir-prompt: #db2777;
+
+      /* Ruled Canvas in Light Pink Theme */
+      --ruled-line: #fbcfe8;
+      --canvas-border: #fbcfe8;
+
+      /* Covers in Light Pink Theme */
+      --cover-bg: #fff5f8;
+      --cover-card-bg: #ffffff;
+      --cover-border: #fbcfe8;
+      --cover-text-muted: #9d4872;
+      --cover-text-main: #701a47;
+      --cover-accent-green: #db2777;
+      --cover-accent-blue: #e11d48;
+      --cover-accent-purple: #c026d3;
+      --avatar-border: rgba(244, 114, 182, 0.45);
+      --tech-pill-bg: #fdf2f8;
+      --status-pill-bg: rgba(244, 114, 182, 0.12);
+      --status-pill-border: rgba(244, 114, 182, 0.4);
+      --status-pill-text: #db2777;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--desk-bg);
+      color: var(--text-main);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.35;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+    }
+
+    /* ==========================================================================
+       2. @PAGE PRINT RULES (A5 Strict Dimensions & Duplex Margins)
+       ========================================================================== */
+    @page {
+      size: 148mm 210mm;
+      margin: 0;
+    }
+
+    /* Left-hand (Verso / Even) pages: Inner binding gutter on the right */
+    @page :left {
+      margin: 0;
+    }
+
+    /* Right-hand (Recto / Odd) pages: Inner binding gutter on the left */
+    @page :right {
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .no-print,
+      .screen-hud {
+        display: none !important;
+      }
+
+      .desk-stage {
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      .notepad-container, #notepad-container {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .spread-pair-container {
+        display: contents !important;
+      }
+
+      .spread-spine-crease {
+        display: none !important;
+      }
+
+      .terminal-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border-radius: 0 !important;
+      }
+
+      .page-wrapper {
+        page-break-after: always !important;
+        break-after: page !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+
+      /* Mode filtering when printing subsets */
+      body[data-print-filter="covers"] .daily-note-page {
+        display: none !important;
+      }
+
+      body[data-print-filter="notes"] .cover-page {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. ON-SCREEN DESK PREVIEW & HUD CONTROLS
+       ========================================================================== */
+    .screen-hud {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--hud-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 5px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      color: #fff;
+      max-width: calc(100vw - 24px);
+      transition: all 0.2s ease;
+    }
+
+    @media screen and (max-width: 1536px) {
+      .hud-title {
+        display: none !important;
+      }
+      .screen-hud {
+        top: 8px;
+        padding: 4px 10px;
+        gap: 6px;
+      }
+      .hud-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+        gap: 4px;
+      }
+    }
+
+    @media screen and (max-width: 1100px) {
+      .screen-hud {
+        border-radius: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    .hud-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hud-badge {
+      background: #3b82f6;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hud-btn-group {
+      display: flex;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hud-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .hud-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    body[data-theme="pink"] .hud-btn.active {
+      background: #ff2a8d;
+      color: #ffffff;
+    }
+
+    body[data-theme="pink"] .hud-badge {
+      background: #ff2a8d;
+    }
+
+    .hud-btn-primary {
+      background: #2563eb;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hud-btn-primary:hover {
+      background: #1d4ed8;
+      box-shadow: 0 0 16px rgba(37, 99, 235, 0.45);
+    }
+
+    body[data-theme="pink"] .hud-btn-primary {
+      background: #ff2a8d;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    body[data-theme="pink"] .hud-btn-primary:hover {
+      background: #e01e77;
+      box-shadow: 0 0 16px rgba(255, 42, 141, 0.55);
+    }
+
+    body[data-theme="light-pink"] .hud-btn.active {
+      background: #db2777;
+      color: #ffffff;
+    }
+
+    body[data-theme="light-pink"] .hud-badge {
+      background: #db2777;
+    }
+
+    body[data-theme="light-pink"] .hud-btn-primary {
+      background: #db2777;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    body[data-theme="light-pink"] .hud-btn-primary:hover {
+      background: #be185d;
+      box-shadow: 0 0 16px rgba(219, 39, 119, 0.55);
+    }
+
+    .desk-stage {
+      padding: 82px 20px 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    #notepad-container {
+      zoom: var(--preview-zoom, 1.15);
+      transition: zoom 0.15s ease;
+    }
+
+    .view-spread {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12mm 18mm;
+      max-width: 1700px;
+    }
+
+    .view-single {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16mm;
+    }
+
+    /* Book Spreads View (Facing Pages: Left Verso + Central Spine + Right Recto) */
+    .view-book-spread {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18mm;
+      width: 100%;
+    }
+
+    .spread-pair-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.55));
+    }
+
+    .spread-spine-crease {
+      width: 4mm;
+      height: 210mm;
+      background: linear-gradient(to right, rgba(0,0,0,0.5), rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.5));
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .view-book-spread .spread-pair-container .page-wrapper {
+      margin: 0;
+    }
+
+    .view-book-spread .spread-pair-container .terminal-page {
+      box-shadow: none !important;
+    }
+
+    .page-wrapper {
+      position: relative;
+    }
+
+    .page-preview-label {
+      position: absolute;
+      top: -6mm;
+      left: 0;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       4. STRICT A5 TERMINAL PAGE SHELL (148mm x 210mm) & FACING MARGINS
+       ========================================================================== */
+    .terminal-page {
+      width: var(--page-width);
+      height: var(--page-height);
+      background-color: var(--terminal-bg);
+      padding: var(--page-padding-top) var(--page-padding-right) var(--page-padding-bottom) var(--page-padding-left);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+      border-radius: 2px;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Verso (Left-hand / Even Page): Binding gutter on the RIGHT, outer margin on LEFT */
+    .page-verso .terminal-page {
+      padding-right: calc(var(--page-padding-right) + 2.5mm);
+      padding-left: calc(var(--page-padding-left) - 1.5mm);
+    }
+
+    .page-verso .window-footer {
+      flex-direction: row-reverse;
+    }
+
+    /* Recto (Right-hand / Odd Page): Binding gutter on the LEFT, outer margin on RIGHT */
+    .page-recto .terminal-page {
+      padding-left: calc(var(--page-padding-left) + 2.5mm);
+      padding-right: calc(var(--page-padding-right) - 1.5mm);
+    }
+
+    .terminal-window {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--terminal-border);
+      border-radius: 16px;
+      background-color: var(--terminal-bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       5. FRONT COVER (Developer Profile & Pinned Repo Theme)
+       ========================================================================== */
+    .cover-front-page {
+      background-color: var(--cover-bg) !important;
+      padding: 7.5mm 8.5mm;
+      color: var(--cover-text-main);
+      position: relative;
+      display: flex;
+    }
+
+    .front-notebook-card {
+      width: 100%;
+      height: 100%;
+      background-color: var(--cover-bg);
+      border: 1px solid var(--cover-border);
+      border-radius: 4mm;
+      padding: 6.5mm 7mm 5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Header: Avatar + Identity + Status Pill */
+    .front-header-section {
+      display: flex;
+      align-items: center;
+      gap: 4.8mm;
+      margin-top: 1mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .front-avatar-frame {
+      width: 21mm;
+      height: 21mm;
+      border-radius: 50%;
+      border: 2.2px solid var(--avatar-border, rgba(255, 255, 255, 0.22));
+      background: var(--cover-card-bg, #161b22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .front-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .front-identity-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .front-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 2.8mm;
+    }
+
+    .front-user-name {
+      font-size: 7.8mm;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cover-text-main, #ffffff);
+      line-height: 0.95;
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    .front-user-handle {
+      font-size: 3mm;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+    }
+
+    .front-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.6mm;
+      background: var(--status-pill-bg, rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--status-pill-border, rgba(56, 189, 248, 0.28));
+      color: var(--status-pill-text, #7dd3fc);
+      border-radius: 9999px;
+      padding: 1mm 3mm;
+      font-size: 2.25mm;
+      font-weight: 500;
+      font-family: "JetBrains Mono", monospace;
+      width: fit-content;
+    }
+
+    .front-status-icon {
+      width: 2.8mm;
+      height: 2.8mm;
+      flex-shrink: 0;
+    }
+
+    /* Tech Stack Pills */
+    .front-tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8mm 2.4mm;
+      margin-top: 0.5mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8mm;
+      background: var(--tech-pill-bg, #161b22);
+      border: 1px solid var(--cover-border);
+      border-radius: 9999px;
+      padding: 1.3mm 3mm;
+      font-size: 2.25mm;
+      font-weight: 500;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--cover-text-muted, #c9d1d9);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .tech-pill-icon {
+      width: 3.6mm;
+      height: 3.6mm;
+      flex-shrink: 0;
+    }
+
+    /* Pinned Repository Card (Generous Height & Presence) */
+    .pinned-repo-card {
+      background: var(--cover-card-bg, #0d1117);
+      border: 1px solid var(--cover-border);
+      border-radius: 3mm;
+      padding: 4.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.6mm;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+      margin-bottom: 1mm;
+    }
+
+    .pinned-repo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pinned-repo-tag-group {
+      display: flex;
+      align-items: center;
+      gap: 1.6mm;
+      font-size: 2.1mm;
+      font-weight: 600;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .pinned-repo-octocat {
+      color: var(--cover-text-muted);
+      width: 4mm;
+      height: 4mm;
+    }
+
+    .pinned-repo-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 2.7mm;
+    }
+
+    .pinned-repo-name-left {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .repo-icon-svg {
+      color: var(--cover-text-muted);
+      width: 3.6mm;
+      height: 3.6mm;
+    }
+
+    .repo-owner-label {
+      color: var(--cover-text-muted);
+      font-weight: 400;
+    }
+
+    .repo-name-label {
+      color: var(--cover-accent-blue);
+      font-weight: 700;
+    }
+
+    .repo-link-icon {
+      color: var(--cover-text-muted);
+      width: 3.4mm;
+      height: 3.4mm;
+    }
+
+    .pinned-repo-desc {
+      color: var(--cover-text-muted, #c9d1d9);
+      font-size: 2.2mm;
+      line-height: 1.45;
+      font-family: "IBM Plex Sans", sans-serif;
+      margin: 0.5mm 0;
+    }
+
+    .pinned-repo-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+      font-size: 2.1mm;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+      padding-top: 0.8mm;
+    }
+
+    .repo-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4mm;
+    }
+
+    .lang-dot {
+      width: 2.6mm;
+      height: 2.6mm;
+      border-radius: 50%;
+      background-color: var(--cover-accent-blue, #3178C6);
+      display: inline-block;
+    }
+
+    .repo-meta-icon {
+      width: 3.2mm;
+      height: 3.2mm;
+      color: var(--cover-text-muted);
+    }
+
+    .repo-license-tag {
+      border: 1px solid var(--cover-border);
+      border-radius: 3px;
+      padding: 0.3mm 1.5mm;
+      font-size: 1.85mm;
+    }
+
+    /* Contribution Heatmap Card */
+    .front-contribution-card {
+      background: var(--cover-card-bg, #0d1117);
+      border: 1px solid var(--cover-border);
+      border-radius: 3mm;
+      padding: 3.8mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .front-contrib-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contrib-count-text {
+      font-size: 2.3mm;
+      font-weight: 600;
+      color: var(--cover-text-main, #e6edf3);
+      font-family: "IBM Plex Sans", sans-serif;
+    }
+
+    .contrib-branch-text {
+      font-size: 1.95mm;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .contribution-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .front-contrib-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.85mm;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+      padding-top: 0.6mm;
+    }
+
+    .contrib-legend-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1mm;
+    }
+
+    .swatch-box {
+      width: 2.5mm;
+      height: 2.5mm;
+      border-radius: 0.5mm;
+      display: inline-block;
+    }
+
+    /* Cover Footer */
+    .front-footer-container {
+      margin-top: 1mm;
+    }
+
+    .front-footer-divider {
+      height: 1px;
+      background-color: var(--cover-border);
+      margin-bottom: 2mm;
+    }
+
+    .front-footer-text {
+      text-align: center;
+      font-size: 1.85mm;
+      font-weight: 500;
+      color: var(--cover-text-muted);
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       6. BACK COVER (Matching Reference Image Exact)
+       ========================================================================== */
+    .cover-back-page {
+      background-color: var(--cover-bg) !important;
+      padding: 12mm 12mm 10mm 12mm;
+      color: var(--cover-text-main, #ffffff);
+    }
+
+    .cover-back-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* Terminal Orphan Branch Card */
+    .back-terminal-card {
+      background: var(--cover-card-bg, #0d1117);
+      border: 1px solid var(--cover-border);
+      border-radius: 2.8mm;
+      padding: 4mm 5mm;
+      width: 100%;
+      max-width: 102mm;
+      text-align: left;
+      font-size: 2.1mm;
+      line-height: 1.45;
+      margin-top: 35mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .back-cmd-line {
+      font-weight: 800;
+      color: var(--cover-text-main, #f0f6fc);
+      margin-bottom: 0.8mm;
+    }
+
+    .back-cmd-prompt {
+      color: var(--cover-accent-green);
+      margin-right: 1.5mm;
+    }
+
+    .back-cmd-resp {
+      color: var(--cover-text-muted);
+      margin-bottom: 3.2mm;
+    }
+
+    /* Stylized Git Branch Fork Icon */
+    .back-git-icon-box {
+      margin-top: 4mm;
+      margin-bottom: auto;
+    }
+
+    /* Vector Barcode Section */
+    .back-barcode-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+      width: 100%;
+    }
+
+    .vector-barcode {
+      width: 52mm;
+      height: 9mm;
+      color: var(--cover-text-main, #ffffff);
+    }
+
+    .barcode-meta {
+      font-size: 1.55mm;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--cover-text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       7. INTERIOR TERMINAL NOTEPAD PAGES
+       ========================================================================== */
+    .os-titlebar {
+      height: 7.4mm;
+      min-height: 7.4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3.4mm;
+      border-bottom: 1.2px solid var(--terminal-border);
+      background: transparent;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .window-dot {
+      width: 2.3mm;
+      height: 2.3mm;
+      border-radius: 50%;
+      box-shadow: inset 0 0.2mm 0.4mm rgba(0, 0, 0, 0.25);
+    }
+
+    .dot-close { background-color: var(--dot-red); }
+    .dot-minimize { background-color: var(--dot-yellow); }
+    .dot-expand { background-color: var(--dot-green); }
+
+    .window-directory {
+      font-size: 2.2mm;
+      font-weight: 700;
+      color: var(--dir-text);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 1mm;
+    }
+
+    .window-directory .dir-prompt { color: var(--dir-prompt); }
+
+    .window-content {
+      padding: 2.8mm 3.2mm 2.8mm 3.2mm;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: calc(100% - 7.4mm);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.4mm;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 2.4mm;
+    }
+
+    .squircle-badge {
+      width: 7mm;
+      height: 7mm;
+      background-color: var(--squircle-bg);
+      border: 1px solid var(--squircle-border);
+      color: var(--squircle-text);
+      border-radius: 1.8mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4mm;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-block h1 {
+      font-size: 4.8mm;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--header-title);
+    }
+
+    .title-block p {
+      font-size: 1.8mm;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Date Pill Box - Pure White Input Area */
+    .date-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .date-label {
+      font-size: 2.1mm;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .date-pill {
+      width: 36mm;
+      height: 6.6mm;
+      border: 1.2px solid var(--date-border);
+      border-radius: 9999px;
+      background-color: var(--date-bg);
+    }
+
+    .command-card {
+      border: 1.2px solid var(--card-border);
+      border-radius: 2.2mm;
+      background-color: var(--card-bg);
+      padding: 2.2mm 2.8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+      margin-bottom: 2.4mm;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-tag-label {
+      font-size: 1.6mm;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+    }
+
+    .card-pill-badge {
+      font-size: 1.6mm;
+      font-weight: 700;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      border: 0.8px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 0.6mm 2.4mm;
+      letter-spacing: 0.03em;
+    }
+
+    .card-main-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6mm;
+    }
+
+    .command-code {
+      font-size: 2.6mm;
+      font-weight: 800;
+      color: var(--cmd-code);
+      letter-spacing: 0.02em;
+      word-break: break-all;
+    }
+
+    .command-prompt {
+      color: var(--cmd-prompt);
+      font-weight: 900;
+      margin-right: 1mm;
+    }
+
+    .command-desc {
+      font-size: 1.95mm;
+      color: var(--text-muted);
+      line-height: 1.28;
+    }
+
+    .writing-enclosure {
+      border: 1.2px solid var(--canvas-border);
+      border-radius: 3.2mm;
+      background-color: var(--canvas-bg);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .ruled-canvas {
+      width: 100%;
+      height: 100%;
+      background-size: 100% var(--ruled-spacing);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent calc(var(--ruled-spacing) - 1px),
+        var(--ruled-line) calc(var(--ruled-spacing) - 1px),
+        var(--ruled-line) var(--ruled-spacing)
+      );
+      position: relative;
+    }
+
+    .window-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2.2mm;
+      margin-top: 1.8mm;
+      font-size: 1.8mm;
+      color: var(--text-muted);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .git-branch-icon {
+      width: 3.4mm;
+      height: 3.4mm;
+      stroke: var(--branch-color);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .footer-text {
+      font-size: 1.8mm;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .scrollbar-indicator {
+      display: flex;
+      align-items: center;
+      gap: 1.6mm;
+    }
+
+    .scrollbar-track {
+      width: 13mm;
+      height: 2.4mm;
+      background-color: var(--scroll-track);
+      border-radius: 9999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 20%;
+      width: 45%;
+      height: 100%;
+      background-color: var(--scroll-thumb);
+      border-radius: 9999px;
+    }
+
+    .footer-page-tag {
+      font-size: 1.7mm;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body data-theme="dark" data-print-filter="all">
+
+  <!-- ==========================================================================
+       SCREEN PREVIEW HUD WITH COVERS & THEME CONTROLS
+       ========================================================================== -->
+  <header class="screen-hud no-print">
+    <div class="hud-title mono">
+      Local // Repo <span class="hud-badge">Cover + 50 Notes + Back</span>
+    </div>
+
+    <!-- Print Filter Selector -->
+    <div class="hud-btn-group">
+      <button class="hud-btn active" id="btn-filter-all" onclick="setFilter('all')">
+        Complete Pack (52p)
+      </button>
+      <button class="hud-btn" id="btn-filter-covers" onclick="setFilter('covers')">
+        Covers Only (2p)
+      </button>
+      <button class="hud-btn" id="btn-filter-notes" onclick="setFilter('notes')">
+        Notes Only (50p)
+      </button>
+    </div>
+
+    <!-- View Mode Selector -->
+    <div class="hud-btn-group">
+      <button class="hud-btn active" id="btn-view-spread" onclick="setViewMode('spread')">
+        📖 Spreads (2-Up)
+      </button>
+      <button class="hud-btn" id="btn-view-single" onclick="setViewMode('single')">
+        📄 Single Page (Large)
+      </button>
+      <button class="hud-btn" id="btn-view-grid" onclick="setViewMode('grid')">
+        📑 Grid
+      </button>
+    </div>
+
+    <!-- Zoom Controls -->
+    <div class="hud-btn-group">
+      <button class="hud-btn" onclick="adjustZoom(-0.1)" title="Zoom Out (-)">🔍 -</button>
+      <button class="hud-btn" id="zoom-indicator" onclick="resetZoom()" title="Click to Reset Zoom">115%</button>
+      <button class="hud-btn" onclick="adjustZoom(0.1)" title="Zoom In (+)">🔍 +</button>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="hud-btn-group">
+      <button class="hud-btn active" id="btn-theme-dark" onclick="setTheme('dark')">
+        🌙 Dark
+      </button>
+      <button class="hud-btn" id="btn-theme-light" onclick="setTheme('light')">
+        ☀️ Light
+      </button>
+      <button class="hud-btn" id="btn-theme-pink" onclick="setTheme('pink')">
+        🌸 Dark Pink
+      </button>
+      <button class="hud-btn" id="btn-theme-light-pink" onclick="setTheme('light-pink')">
+        🎀 Light Pink
+      </button>
+    </div>
+
+    <!-- Direct Print Action -->
+    <button class="hud-btn hud-btn-primary" onclick="window.print()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print Production PDF
+    </button>
+  </header>
+
+  <!-- ==========================================================================
+       DESK STAGE CONTAINER
+       ========================================================================== -->
+  <main class="desk-stage">
+    <div id="notepad-container" class="view-book-spread">
+      
+      <!-- ====================================================================
+           1. FIRST PAGE: FRONT COVER (Developer Profile & Pinned Repo Theme)
+           ==================================================================== -->
+      <div class="page-wrapper cover-page" id="page-cover-front">
+        <div class="page-preview-label mono no-print">Front Cover // NYHEL DEV NOTEPAD</div>
+        <article class="terminal-page cover-front-page">
+          
+          <!-- Main Notepad Card -->
+          <div class="front-notebook-card">
+            
+            <!-- Header Section: Avatar + Name Block + Status Pill -->
+            <header class="front-header-section">
+              <div class="front-avatar-frame">
+                <img src="assets/avatar.jpg" alt="Nyhel" class="front-avatar-img">
+              </div>
+
+              <div class="front-identity-block">
+                <div class="front-name-row">
+                  <span class="front-user-name">Nyhel</span>
+                  <span class="front-user-handle">@nyhel_dev</span>
+                </div>
+                <div class="front-status-pill">
+                  <!-- Primer Octicon Zap -->
+                  <svg class="front-status-icon" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M9.504.43a1.516 1.516 0 0 1 2.437 1.713L10.415 5.5h2.123c1.57 0 2.346 1.909 1.22 3.004l-7.34 7.142a1.249 1.249 0 0 1-.871.354h-.302a1.25 1.25 0 0 1-1.157-1.723L5.633 10.5H3.462c-1.57 0-2.346-1.909-1.22-3.004L9.503.429Zm1.047 1.074L3.286 8.571A.25.25 0 0 0 3.462 9H6.75a.75.75 0 0 1 .694 1.034l-1.713 4.188 6.982-6.793A.25.25 0 0 0 12.538 7H9.25a.75.75 0 0 1-.683-1.06l2.008-4.418.003-.006a.036.036 0 0 0-.004-.009l-.006-.006-.008-.001c-.003 0-.006.002-.009.004Z"/>
+                  </svg>
+                  <span>Building fullstack systems</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Tech Stack Pills (Official Library Icons) -->
+            <section class="front-tech-stack">
+              <!-- Java (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/>
+                  <path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/>
+                  <path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z"/>
+                  <path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/>
+                  <path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/>
+                </svg>
+                <span>Java</span>
+              </div>
+
+              <!-- Spring Boot (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <path d="M116.452 6.643a59.104 59.104 0 01-6.837 12.136A64.249 64.249 0 0064.205-.026C28.984-.026 0 28.982 0 64.242a64.316 64.316 0 0019.945 46.562l2.368 2.1a64.22 64.22 0 0041.358 15.122c33.487 0 61.637-26.24 64.021-59.683 1.751-16.371-3.051-37.077-11.24-61.7zM29.067 111.17a5.5 5.5 0 01-4.269 2.034c-3.018 0-5.487-2.484-5.487-5.502 0-3.017 2.485-5.501 5.487-5.501 1.25 0 2.485.433 3.452 1.234 2.351 1.9 2.718 5.384.817 7.735zm87.119-19.238c-15.843 21.122-49.68 14.003-71.376 15.02 0 0-3.852.234-7.721.867 0 0 1.45-.617 3.335-1.334 15.226-5.301 22.43-6.335 31.685-11.086 17.427-8.869 34.654-28.274 38.24-48.463-6.637 19.422-26.75 36.11-45.077 42.895-12.557 4.635-35.238 9.136-35.238 9.136l-.917-.484c-15.442-7.518-15.91-40.977 12.157-51.78 12.291-4.735 24.048-2.134 37.323-5.302 14.175-3.367 30.568-14.004 37.238-27.874 7.471 22.19 16.46 56.932.35 78.405z" fill="#6DB33F"/>
+                </svg>
+                <span>Spring Boot</span>
+              </div>
+
+              <!-- React (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <g fill="#61DAFB">
+                    <circle cx="64" cy="64" r="11.4"/>
+                    <path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z"/>
+                  </g>
+                </svg>
+                <span>React</span>
+              </div>
+
+              <!-- Tailwind CSS (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <path d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64zm0 0" fill="#38BDF8"/>
+                </svg>
+                <span>Tailwind CSS</span>
+              </div>
+
+              <!-- TypeScript (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <path fill="#fff" d="M22.67 47h99.67v73.67H22.67z"/>
+                  <path fill="#007acc" d="M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z"/>
+                </svg>
+                <span>TypeScript</span>
+              </div>
+
+              <!-- PostgreSQL (Official Devicon) -->
+              <div class="tech-pill">
+                <svg class="tech-pill-icon" viewBox="0 0 128 128">
+                  <path fill="#336791" d="M115.731 77.44c-13.925 2.873-14.882-1.842-14.882-1.842 14.703-21.816 20.849-49.51 15.545-56.287C101.924.823 76.875 9.566 76.457 9.793l-.135.024c-2.751-.571-5.83-.911-9.291-.967-6.301-.103-11.08 1.652-14.707 4.402 0 0-44.684-18.408-42.606 23.151.442 8.842 12.672 66.899 27.26 49.363 5.332-6.412 10.483-11.834 10.483-11.834 2.559 1.699 5.622 2.567 8.833 2.255l.25-.212c-.078.796-.042 1.575.1 2.497-3.758 4.199-2.654 4.936-10.167 6.482-7.602 1.566-3.136 4.355-.22 5.084 3.534.884 11.712 2.136 17.237-5.598l-.221.882c1.473 1.18 2.507 7.672 2.334 13.557-.174 5.885-.29 9.926.871 13.082 1.16 3.156 2.316 10.256 12.192 8.14 8.252-1.768 12.528-6.351 13.124-13.995.422-5.435 1.377-4.631 1.438-9.49l.767-2.3c.884-7.367.14-9.743 5.225-8.638l1.235.108c3.742.17 8.639-.602 11.514-1.938 6.19-2.871 9.861-7.667 3.758-6.408z"/>
+                  <path fill="#fff" d="M75.957 122.307c-8.232 0-10.84-6.519-11.907-9.185-1.562-3.907-1.899-19.069-1.551-31.503a1.59 1.59 0 011.64-1.55 1.594 1.594 0 011.55 1.639c-.401 14.341.168 27.337 1.324 30.229 1.804 4.509 4.54 8.453 12.275 6.796 7.343-1.575 10.093-4.359 11.318-11.46.94-5.449 2.799-20.951 3.028-24.01a1.593 1.593 0 011.71-1.472 1.597 1.597 0 011.472 1.71c-.239 3.185-2.089 18.657-3.065 24.315-1.446 8.387-5.185 12.191-13.794 14.037-1.463.313-2.792.453-4 .454zM31.321 90.466a6.71 6.71 0 01-2.116-.35c-5.347-1.784-10.44-10.492-15.138-25.885-3.576-11.717-5.842-23.947-6.041-27.922-.589-11.784 2.445-20.121 9.02-24.778 13.007-9.216 34.888-.44 35.813-.062a1.596 1.596 0 01-1.207 2.955c-.211-.086-21.193-8.492-32.768-.285-5.622 3.986-8.203 11.392-7.672 22.011.167 3.349 2.284 15.285 5.906 27.149 4.194 13.742 8.967 22.413 13.096 23.79.648.216 2.62.873 5.439-2.517A245.272 245.272 0 0145.88 73.046a1.596 1.596 0 012.304 2.208c-.048.05-4.847 5.067-10.077 11.359-2.477 2.979-4.851 3.853-6.786 3.853z"/>
+                </svg>
+                <span>PostgreSQL</span>
+              </div>
+            </section>
+
+            <!-- Pinned Repository Card (Official GitHub Primer Octicons) -->
+            <section class="pinned-repo-card">
+              <div class="pinned-repo-header">
+                <div class="pinned-repo-tag-group">
+                  <!-- Primer Octicon Repo -->
+                  <svg class="repo-icon-svg" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
+                  </svg>
+                  <span>Pinned Repository</span>
+                </div>
+                <!-- Primer Octicon Mark-Github -->
+                <svg class="pinned-repo-octocat" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+                </svg>
+              </div>
+
+              <div class="pinned-repo-name-row">
+                <div class="pinned-repo-name-left">
+                  <span class="repo-owner-label">workspace / </span>
+                  <span class="repo-name-label">focus-kernel</span>
+                </div>
+                <!-- Primer Octicon Link-External -->
+                <svg class="repo-link-icon" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/>
+                </svg>
+              </div>
+
+              <p class="pinned-repo-desc">Atomic developer notepad & focus engine designed for clean commits and structured engineering sessions.</p>
+
+              <div class="pinned-repo-meta-row">
+                <span class="repo-meta-item">
+                  <span class="lang-dot"></span>
+                  <span>TypeScript</span>
+                </span>
+                <span class="repo-meta-item">
+                  <!-- Primer Octicon Star -->
+                  <svg class="repo-meta-icon" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/>
+                  </svg>
+                  <span>128</span>
+                </span>
+                <span class="repo-meta-item">
+                  <!-- Primer Octicon Repo-forked -->
+                  <svg class="repo-meta-icon" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
+                  </svg>
+                  <span>24</span>
+                </span>
+                <span class="repo-license-tag">MIT</span>
+              </div>
+            </section>
+
+            <!-- GitHub Contribution Graph ("NYHEL" Pixel Art) -->
+            <section class="front-contribution-card">
+              <div class="front-contrib-top">
+                <span class="contrib-count-text">50 contributions in 2026</span>
+                <span class="contrib-branch-text">main branch</span>
+              </div>
+              
+              <!-- Pure Vector SVG Contribution Matrix Spelling NYHEL -->
+              <svg class="contribution-svg" viewBox="0 0 258 68" id="nyhel-contribution-svg">
+                <!-- Generated mathematically in JavaScript -->
+              </svg>
+
+              <div class="front-contrib-legend-row">
+                <span>Activity: High</span>
+                <div class="contrib-legend-swatches">
+                  <span>Less</span>
+                  <span class="swatch-box" style="background: #21262d;"></span>
+                  <span class="swatch-box" style="background: #0e4429;"></span>
+                  <span class="swatch-box" style="background: #006d32;"></span>
+                  <span class="swatch-box" style="background: #26a641;"></span>
+                  <span class="swatch-box" style="background: #39d353;"></span>
+                  <span>More</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Cover Footer -->
+            <footer class="front-footer-container">
+              <div class="front-footer-divider"></div>
+              <div class="front-footer-text">EST. 2026 // NYHEL DEV NOTEPAD // ALL RIGHTS RESERVED</div>
+            </footer>
+
+          </div>
+        </article>
+      </div>
+
+      <!-- ====================================================================
+           2. INTERIOR PAGES: 50 DAILY FOCUS SHEETS (Injected via JS)
+           ==================================================================== -->
+      <div id="notes-mount" style="display: contents;"></div>
+
+      <!-- ====================================================================
+           3. LAST PAGE: BACK COVER (Orphan Branch + Git Fork + Barcode)
+           ==================================================================== -->
+      <div class="page-wrapper cover-page" id="page-cover-back">
+        <div class="page-preview-label mono no-print">Back Cover // NEXT CHAPTER</div>
+        <article class="terminal-page cover-back-page">
+          <div class="cover-back-container mono">
+            
+            <!-- Terminal Orphan Branch Card -->
+            <div class="back-terminal-card">
+              <div class="back-cmd-line">
+                <span class="back-cmd-prompt">$</span>git checkout --orphan next_chapter
+              </div>
+              <div class="back-cmd-resp">Switched to a clean branch.</div>
+              <div class="back-cmd-line">
+                <span class="back-cmd-prompt">$</span>git status
+              </div>
+              <div class="back-cmd-resp" style="margin-bottom: 0;">
+                <div>On branch next_chapter</div>
+                <div>nothing to commit, working tree clean</div>
+              </div>
+            </div>
+
+            <!-- Stylized Dual-Tone Git Fork Icon -->
+            <div class="back-git-icon-box">
+              <svg viewBox="0 0 32 48" width="28" height="42">
+                <!-- Vertical trunk -->
+                <circle cx="10" cy="8" r="4.2" fill="none" stroke="var(--cover-accent-green)" stroke-width="2.6" />
+                <circle cx="10" cy="40" r="4.2" fill="none" stroke="var(--cover-accent-green)" stroke-width="2.6" />
+                <line x1="10" y1="12.2" x2="10" y2="35.8" stroke="var(--cover-accent-green)" stroke-width="2.6" />
+                
+                <!-- Branched node -->
+                <path d="M 10 24 C 18 24, 22 20, 22 14" fill="none" stroke="var(--cover-accent-purple)" stroke-width="2.6" />
+                <circle cx="22" cy="12" r="3.8" fill="none" stroke="var(--cover-accent-purple)" stroke-width="2.6" />
+              </svg>
+            </div>
+
+            <!-- Pure Vector SVG Barcode + Model Metadata -->
+            <div class="back-barcode-section">
+              <svg class="vector-barcode" viewBox="0 0 220 50">
+                <!-- Code 128 / EAN Styled Clean Vector Bars -->
+                <g fill="currentColor">
+                  <rect x="0" y="0" width="3.5" height="50"/>
+                  <rect x="6" y="0" width="1.5" height="50"/>
+                  <rect x="11" y="0" width="5.0" height="50"/>
+                  <rect x="19" y="0" width="2.5" height="50"/>
+                  <rect x="24" y="0" width="1.5" height="50"/>
+                  <rect x="28" y="0" width="4.0" height="50"/>
+                  <rect x="35" y="0" width="2.0" height="50"/>
+                  <rect x="40" y="0" width="6.0" height="50"/>
+                  <rect x="49" y="0" width="1.5" height="50"/>
+                  <rect x="53" y="0" width="4.0" height="50"/>
+                  <rect x="60" y="0" width="2.5" height="50"/>
+                  <rect x="65" y="0" width="5.0" height="50"/>
+                  <rect x="73" y="0" width="1.5" height="50"/>
+                  <rect x="77" y="0" width="3.5" height="50"/>
+                  <rect x="83" y="0" width="5.5" height="50"/>
+                  <rect x="91" y="0" width="2.0" height="50"/>
+                  <rect x="96" y="0" width="4.0" height="50"/>
+                  <rect x="103" y="0" width="1.5" height="50"/>
+                  <rect x="107" y="0" width="6.0" height="50"/>
+                  <rect x="116" y="0" width="2.5" height="50"/>
+                  <rect x="121" y="0" width="4.5" height="50"/>
+                  <rect x="128" y="0" width="1.5" height="50"/>
+                  <rect x="132" y="0" width="3.0" height="50"/>
+                  <rect x="138" y="0" width="5.0" height="50"/>
+                  <rect x="146" y="0" width="2.0" height="50"/>
+                  <rect x="151" y="0" width="4.0" height="50"/>
+                  <rect x="158" y="0" width="1.5" height="50"/>
+                  <rect x="162" y="0" width="5.5" height="50"/>
+                  <rect x="170" y="0" width="2.5" height="50"/>
+                  <rect x="175" y="0" width="4.0" height="50"/>
+                  <rect x="182" y="0" width="1.5" height="50"/>
+                  <rect x="186" y="0" width="6.0" height="50"/>
+                  <rect x="195" y="0" width="2.0" height="50"/>
+                  <rect x="200" y="0" width="4.0" height="50"/>
+                  <rect x="207" y="0" width="2.0" height="50"/>
+                  <rect x="212" y="0" width="4.5" height="50"/>
+                  <rect x="219" y="0" width="1.5" height="50"/>
+                </g>
+              </svg>
+              <div class="barcode-meta">MODEL: BLOC-A5 // 100 PAGES // ALL RIGHTS RESERVED</div>
+            </div>
+
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MASTER TEMPLATE: INTERIOR DAILY FOCUS PAGE (Pages 2 to 51)
+       ========================================================================== -->
+  <template id="daily-page-template">
+    <div class="page-wrapper daily-note-page">
+      <div class="page-preview-label mono no-print slot-preview-label">Sheet #01</div>
+      <article class="terminal-page">
+        <div class="terminal-window">
+          
+          <!-- OS Titlebar (Top Header) -->
+          <header class="os-titlebar">
+            <div class="window-controls">
+              <span class="window-dot dot-close"></span>
+              <span class="window-dot dot-minimize"></span>
+              <span class="window-dot dot-expand"></span>
+            </div>
+            <div class="window-directory mono">
+              <span>~/notes</span>
+              <span class="dir-prompt">&gt;_</span>
+            </div>
+          </header>
+
+          <!-- Terminal Window Body Content -->
+          <div class="window-content">
+            
+            <!-- Document Header -->
+            <section class="doc-header">
+              <div class="brand-group">
+                <div class="squircle-badge mono">&gt;_</div>
+                <div class="title-block">
+                  <h1>Notes</h1>
+                  <p class="mono slot-subtitle">Same mind. Better commits.</p>
+                </div>
+              </div>
+              <div class="date-wrapper mono">
+                <span class="date-label">DATE :</span>
+                <div class="date-pill"></div>
+              </div>
+            </section>
+
+            <!-- Command / Quote Card (Dynamic Variable Zone) -->
+            <section class="command-card">
+              <div class="card-top-row">
+                <span class="card-tag-label mono">COMMAND OF THE DAY</span>
+                <span class="card-pill-badge mono slot-pill">✦ Small command. Big discipline.</span>
+              </div>
+              <div class="card-main-row">
+                <div class="command-code mono">
+                  <span class="command-prompt">$</span><span class="slot-command">git push --force-with-lease</span>
+                </div>
+                <p class="command-desc slot-description">Push your changes, but only if no one else has pushed in the meantime. Safer than --force.</p>
+              </div>
+            </section>
+
+            <!-- Main Writing Area: Ruled Lines (White Card, Zero Watermarks) -->
+            <section class="writing-enclosure">
+              <div class="ruled-canvas"></div>
+            </section>
+
+            <!-- Footer Bar -->
+            <footer class="window-footer mono">
+              <div class="footer-left">
+                <svg class="git-branch-icon" viewBox="0 0 24 24">
+                  <line x1="6" y1="3" x2="6" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+                <span class="footer-text">git thoughts / better code / better you</span>
+              </div>
+              <div class="scrollbar-indicator">
+                <span class="footer-page-tag slot-page-tag">P.01</span>
+                <div class="scrollbar-track">
+                  <div class="scrollbar-thumb slot-scroll-thumb"></div>
+                </div>
+              </div>
+            </footer>
+
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <!-- ==========================================================================
+       DYNAMIC ENGINE: 50 COMMANDS + VECTOR NYHEL MATRIX GENERATOR
+       ========================================================================== -->
+  <script>
+    const COMMANDS_DATASET = [
+      {
+        command: "git push --force-with-lease",
+        description: "Push your changes, but only if no one else has pushed in the meantime. Safer than --force.",
+        pill: "✦ Small command. Big discipline.",
+        subtitle: "Same mind. Better commits."
+      },
+      {
+        command: "git stash pop",
+        description: "Restore previously stashed changes and remove them from your stash list.",
+        pill: "✦ Clean workspace. Sharp mind.",
+        subtitle: "Branch: main // Sprint 04"
+      },
+      {
+        command: "git rebase -i HEAD~3",
+        description: "Interactively rewrite, squash, and reorder the last 3 commits into a coherent narrative.",
+        pill: "✦ Craft the history. Respect the team.",
+        subtitle: "Clean history. Zero ambiguity."
+      },
+      {
+        command: "git commit --amend --no-edit",
+        description: "Add newly staged changes directly into your previous commit without altering its message.",
+        pill: "✦ Tidy atomic increments.",
+        subtitle: "Small diffs. Fast reviews."
+      },
+      {
+        command: "git checkout -b feature/core-sync",
+        description: "Create and switch immediately to a fresh, isolated feature branch.",
+        pill: "✦ Isolate experiments. Ship reliably.",
+        subtitle: "Context switching without baggage."
+      },
+      {
+        command: "git switch -",
+        description: "Instantly toggle back to your previous branch without typing its full name.",
+        pill: "✦ Fast feedback loop.",
+        subtitle: "Low latency mental flow."
+      },
+      {
+        command: "git branch --merged | grep -v '\\*'",
+        description: "List all local branches already integrated into current HEAD ready for safe pruning.",
+        pill: "✦ Prune stale branches.",
+        subtitle: "Ruthless repo cleanliness."
+      },
+      {
+        command: "git bisect start HEAD v1.0.0",
+        description: "Use binary search across your commit tree to isolate the exact regression commit.",
+        pill: "✦ Find regressions in log(N).",
+        subtitle: "Scientific debugging rigor."
+      },
+      {
+        command: "git restore --staged <file>",
+        description: "Unstage modified files while preserving all your working directory edits intact.",
+        pill: "✦ Stage with surgical intent.",
+        subtitle: "Intentional staging discipline."
+      },
+      {
+        command: "git diff --staged",
+        description: "Inspect the exact line-by-line modifications staged for your upcoming commit.",
+        pill: "✦ Review before you publish.",
+        subtitle: "Self-review is self-respect."
+      },
+      {
+        command: "git log --oneline --graph --all",
+        description: "Render a clean ASCII tree graph of all branches and commit convergence points.",
+        pill: "✦ See the big topology.",
+        subtitle: "Visual branch topology."
+      },
+      {
+        command: "git cherry-pick <commit-hash>",
+        description: "Selectively graft an individual commit from another branch into your current branch.",
+        pill: "✦ Surgical bug patches.",
+        subtitle: "Precision over bulk merges."
+      },
+      {
+        command: "git reset --soft HEAD~1",
+        description: "Undo the last commit while keeping all changes staged in your working index.",
+        pill: "✦ Undo without losing work.",
+        subtitle: "Graceful revision control."
+      },
+      {
+        command: "git clean -fd",
+        description: "Remove untracked files and directories from the working tree forcibly.",
+        pill: "✦ Start from a pristine state.",
+        subtitle: "Deterministic workspace."
+      },
+      {
+        command: "git status -s",
+        description: "Display the repository status in a concise, distraction-free two-column format.",
+        pill: "✦ High-density status check.",
+        subtitle: "Signal over noise."
+      },
+      {
+        command: "git tag -a v2.0.0 -m 'Release'",
+        description: "Create an annotated cryptographic tag object marking a milestone production release.",
+        pill: "✦ Anchor milestone releases.",
+        subtitle: "Milestones carved in stone."
+      },
+      {
+        command: "git remote prune origin",
+        description: "Purge local tracking references for stale branches deleted on the remote server.",
+        pill: "✦ Keep remote references fresh.",
+        subtitle: "Synchronized boundaries."
+      },
+      {
+        command: "git reflog",
+        description: "Track every movement of HEAD across time. Nothing committed is truly lost.",
+        pill: "✦ Your ultimate Git safety net.",
+        subtitle: "Fearless local refactoring."
+      },
+      {
+        command: "git blame -L 42,50 file.ts",
+        description: "Inspect author metadata and commit history for specific lines of code.",
+        pill: "✦ Discover architectural context.",
+        subtitle: "Empathy for past decisions."
+      },
+      {
+        command: "git shortlog -sn --no-merges",
+        description: "Summarize author contributions sorted by commit density excluding merge noise.",
+        pill: "✦ Celebrate team momentum.",
+        subtitle: "Shared team craft."
+      },
+      {
+        command: "curl -Iv https://api.gateway.dev",
+        description: "Inspect raw HTTP headers, TLS handshakes, and status codes verbosely.",
+        pill: "✦ Inspect the protocol directly.",
+        subtitle: "TCP/IP layer clarity."
+      },
+      {
+        command: "jq '.data[] | {id, status}'",
+        description: "Filter and transform complex JSON structures directly from terminal streams.",
+        pill: "✦ Sculpt data with precision.",
+        subtitle: "Composable command pipelines."
+      },
+      {
+        command: "rsync -avz --progress ./ dist/",
+        description: "Synchronize files incrementally with compression and bandwidth throttling.",
+        pill: "✦ Bandwidth-efficient syncing.",
+        subtitle: "Differential data transfers."
+      },
+      {
+        command: "lsof -i :3000",
+        description: "Identify the process PID holding port 3000 open and terminating conflicts.",
+        pill: "✦ Reclaim blocked ports fast.",
+        subtitle: "Port conflict resolution."
+      },
+      {
+        command: "kill -9 $(lsof -t -i :8080)",
+        description: "Terminate hanging server processes bound to port 8080 immediately.",
+        pill: "✦ Clear port deadlocks.",
+        subtitle: "Rapid developer loop."
+      },
+      {
+        command: "grep -rnw './src' -e 'TODO'",
+        description: "Recursively search project source files for outstanding action items.",
+        pill: "✦ Surface technical debt.",
+        subtitle: "Never leave invisible debt."
+      },
+      {
+        command: "find . -name '*.log' -delete",
+        description: "Locate and purge temporary runtime logs across all subdirectories.",
+        pill: "✦ Reclaim disk headroom.",
+        subtitle: "Zero artifact buildup."
+      },
+      {
+        command: "tar -czvf archive.tar.gz ./dist",
+        description: "Package and gzip target distribution folders into a portable build archive.",
+        pill: "✦ Bundle artifacts cleanly.",
+        subtitle: "Production deployment ready."
+      },
+      {
+        command: "docker system prune -af",
+        description: "Reclaim space by purging unused containers, networks, and untagged images.",
+        pill: "✦ Keep docker daemon agile.",
+        subtitle: "Lightweight dev containers."
+      },
+      {
+        command: "docker compose up --build -d",
+        description: "Rebuild containers and spin up the complete local microservice fleet.",
+        pill: "✦ Declarative environment.",
+        subtitle: "Zero config drift."
+      },
+      {
+        command: "ssh-keygen -t ed25519 -C 'dev'",
+        description: "Generate an elliptic curve cryptographic keypair for modern authentication.",
+        pill: "✦ Modern security defaults.",
+        subtitle: "Elliptic curve cryptography."
+      },
+      {
+        command: "openssl rand -base64 32",
+        description: "Generate a cryptographically secure 256-bit pseudo-random authentication token.",
+        pill: "✦ Pure entropy generation.",
+        subtitle: "Zero predictable secrets."
+      },
+      {
+        command: "npm audit --omit=dev",
+        description: "Scan production dependencies for known security vulnerabilities and CVE advisories.",
+        pill: "✦ Secure supply chain.",
+        subtitle: "Defend your boundaries."
+      },
+      {
+        command: "pnpm dedupe",
+        description: "Deduplicate overlapping package dependencies across your monorepo lockfile.",
+        pill: "✦ Minimize bundle footprint.",
+        subtitle: "Dependency tree discipline."
+      },
+      {
+        command: "npx depcheck",
+        description: "Scan module imports to identify unused npm packages in your project.",
+        pill: "✦ Cut unused dependencies.",
+        subtitle: "Zero bloat tolerance."
+      },
+      {
+        command: "npx prettier --check .",
+        description: "Verify formatting compliance across repository without mutating files.",
+        pill: "✦ Consistent code aesthetics.",
+        subtitle: "Aesthetics reinforce quality."
+      },
+      {
+        command: "npx tsc --noEmit",
+        description: "Run full TypeScript type validation and syntax checks without emitting assets.",
+        pill: "✦ Catch type bugs early.",
+        subtitle: "Compile-time correctness."
+      },
+      {
+        command: "npx bundle-analyzer ./dist",
+        description: "Generate an interactive treemap visualizer of production bundle chunks.",
+        pill: "✦ Trim heavy vendor code.",
+        subtitle: "Kilobytes equal latency."
+      },
+      {
+        command: "netstat -tulnp",
+        description: "Inspect active listening sockets, protocol bindings, and associated process IDs.",
+        pill: "✦ Audit network boundaries.",
+        subtitle: "Network layer observability."
+      },
+      {
+        command: "traceroute api.gateway.dev",
+        description: "Trace network packet hops and identify routing latency bottlenecks.",
+        pill: "✦ Diagnose path degradation.",
+        subtitle: "Packet transit transparency."
+      },
+      {
+        command: "dig +short A api.company.io",
+        description: "Query DNS resolver directly for authoritative address mapping records.",
+        pill: "✦ Verify DNS propagation.",
+        subtitle: "Resolve authoritative paths."
+      },
+      {
+        command: "top -o %MEM",
+        description: "Monitor real-time server processes sorted by active physical memory usage.",
+        pill: "✦ Identify memory leaks.",
+        subtitle: "Memory bounds monitoring."
+      },
+      {
+        command: "df -h",
+        description: "Display human-readable disk space utilization across all mounted filesystems.",
+        pill: "✦ Prevent storage failure.",
+        subtitle: "Storage headroom guard."
+      },
+      {
+        command: "htop",
+        description: "Interactive process viewer and system health monitor with CPU core visualizers.",
+        pill: "✦ Observe core concurrency.",
+        subtitle: "Multicore parallelism."
+      },
+      {
+        command: "tail -f /var/log/app.log",
+        description: "Stream incoming production log entries in real time as they are appended.",
+        pill: "✦ Observe live system pulse.",
+        subtitle: "Realtime observability."
+      },
+      {
+        command: "watch -n 1 'git status -s'",
+        description: "Execute git status every second to monitor file modifications continuously.",
+        pill: "✦ Real-time feedback loop.",
+        subtitle: "Zero lag execution."
+      },
+      {
+        command: "wc -l $(find . -name '*.ts')",
+        description: "Count total lines of code across all TypeScript source files in project.",
+        pill: "✦ Gauge codebase density.",
+        subtitle: "Codebase scale awareness."
+      },
+      {
+        command: "time npm run build",
+        description: "Benchmark exact real, user, and system execution duration of production builds.",
+        pill: "✦ Measure pipeline speed.",
+        subtitle: "Continuous velocity optimization."
+      },
+      {
+        command: "diff -u fileA.json fileB.json",
+        description: "Compare two configuration structures with a unified contextual diff.",
+        pill: "✦ Pinpoint subtle divergences.",
+        subtitle: "Contextual drift detection."
+      },
+      {
+        command: "git log --all --stat",
+        description: "Display comprehensive change statistics across all commits and branches.",
+        pill: "✦ Celebrate shipped work.",
+        subtitle: "Same mind. Better commits."
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       RENDER VECTOR GITHUB CONTRIBUTION GRAPH (SPELLING "NYHEL")
+       -------------------------------------------------------------------------- */
+    function renderNyhelContributionGraph() {
+      const svg = document.getElementById('nyhel-contribution-svg');
+      if (!svg) return;
+
+      const currentTheme = document.body.getAttribute('data-theme') || 'dark';
+
+      const cols = 27;
+      const rows = 7;
+      const size = 7.2;
+      const gap = 2.1;
+      const rx = 1.6;
+
+      // Color Palette based on current theme contribution levels
+      let cEmpty, cL1, cL2, cL3, cL4, cL5;
+      if (currentTheme === 'pink') {
+        cEmpty = '#341539';
+        cL1 = '#5c1243';
+        cL2 = '#99186c';
+        cL3 = '#d42190';
+        cL4 = '#ff2a8d';
+        cL5 = '#ff75c8';
+      } else if (currentTheme === 'light-pink') {
+        cEmpty = '#fae1ee';
+        cL1 = '#f9a8d4';
+        cL2 = '#f472b6';
+        cL3 = '#ec4899';
+        cL4 = '#db2777';
+        cL5 = '#be185d';
+      } else if (currentTheme === 'light') {
+        cEmpty = '#eaedf1';
+        cL1 = '#a7f3d0';
+        cL2 = '#6ee7b7';
+        cL3 = '#34d399';
+        cL4 = '#10b981';
+        cL5 = '#059669';
+      } else {
+        cEmpty = '#21262d';
+        cL1 = '#0e4429';
+        cL2 = '#006d32';
+        cL3 = '#26a641';
+        cL4 = '#39d353';
+        cL5 = '#56e36d';
+      }
+
+      // Sync legend swatches with active theme
+      const swatches = document.querySelectorAll('.contrib-legend-swatches .swatch-box');
+      if (swatches.length >= 5) {
+        swatches[0].style.backgroundColor = cEmpty;
+        swatches[1].style.backgroundColor = cL1;
+        swatches[2].style.backgroundColor = cL2;
+        swatches[3].style.backgroundColor = cL3;
+        swatches[4].style.backgroundColor = cL4;
+      }
+
+      // Pixel matrix for NYHEL on 7x27 grid (Clean: ONLY the name letters, zero external noise)
+      const letterPixels = new Set([
+        // 'N' (cols 1..4)
+        '1,0', '1,1', '1,2', '1,3', '1,4', '1,5', '1,6',
+        '2,1', '2,2', '2,3',
+        '3,3', '3,4', '3,5',
+        '4,0', '4,1', '4,2', '4,3', '4,4', '4,5', '4,6',
+
+        // 'Y' (cols 6..10)
+        '6,0', '6,1',
+        '7,2',
+        '8,3', '8,4', '8,5', '8,6',
+        '9,2',
+        '10,0', '10,1',
+
+        // 'H' (cols 12..15)
+        '12,0', '12,1', '12,2', '12,3', '12,4', '12,5', '12,6',
+        '13,3',
+        '14,3',
+        '15,0', '15,1', '15,2', '15,3', '15,4', '15,5', '15,6',
+
+        // 'E' (cols 17..20)
+        '17,0', '17,1', '17,2', '17,3', '17,4', '17,5', '17,6',
+        '18,0', '18,3', '18,6',
+        '19,0', '19,3', '19,6',
+        '20,0', '20,3', '20,6',
+
+        // 'L' (cols 22..25)
+        '22,0', '22,1', '22,2', '22,3', '22,4', '22,5', '22,6',
+        '23,6',
+        '24,6',
+        '25,6'
+      ]);
+
+      const activeShades = [cL4, cL5, cL3, cL4, cL3];
+
+      let svgContent = '';
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const x = c * (size + gap) + 4.5;
+          const y = r * (size + gap) + 1.5;
+          const key = `${c},${r}`;
+
+          let fill = cEmpty;
+          if (letterPixels.has(key)) {
+            const shadeIdx = (c * 7 + r * 11) % activeShades.length;
+            fill = activeShades[shadeIdx];
+          }
+
+          svgContent += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" rx="${rx}" fill="${fill}" />`;
+        }
+      }
+
+      svg.innerHTML = svgContent;
+    }
+
+    /* --------------------------------------------------------------------------
+       RENDER INTERIOR DAILY FOCUS PAGES (50 Sheets with Verso/Recto Pagination)
+       -------------------------------------------------------------------------- */
+    let currentViewMode = 'spread';
+
+    function renderInteriorPages() {
+      const mount = document.getElementById('notes-mount');
+      const template = document.getElementById('daily-page-template');
+      mount.innerHTML = '';
+
+      let currentPair = null;
+
+      COMMANDS_DATASET.forEach((item, index) => {
+        const pageNumber = index + 1;
+        const pageStr = pageNumber < 10 ? '0' + pageNumber : '' + pageNumber;
+        const isVerso = (pageNumber % 2 === 0); // Even = Left Page (Verso), Odd = Right Page (Recto)
+
+        const clone = template.content.cloneNode(true);
+        const wrapper = clone.querySelector('.page-wrapper');
+        wrapper.setAttribute('data-page-index', pageNumber);
+
+        if (isVerso) {
+          wrapper.classList.add('page-verso');
+          wrapper.classList.remove('page-recto');
+          clone.querySelector('.slot-preview-label').textContent = `Sheet #${pageStr} [Left / Verso] // ${item.command.split(' ')[0] || 'notes'}`;
+        } else {
+          wrapper.classList.add('page-recto');
+          wrapper.classList.remove('page-verso');
+          clone.querySelector('.slot-preview-label').textContent = `Sheet #${pageStr} [Right / Recto] // ${item.command.split(' ')[0] || 'notes'}`;
+        }
+
+        clone.querySelector('.slot-subtitle').textContent = item.subtitle || "Same mind. Better commits.";
+        clone.querySelector('.slot-command').textContent = item.command;
+        clone.querySelector('.slot-description').textContent = item.description;
+        clone.querySelector('.slot-pill').textContent = item.pill;
+        clone.querySelector('.slot-page-tag').textContent = `P.${pageStr}`;
+
+        const scrollThumb = clone.querySelector('.slot-scroll-thumb');
+        if (scrollThumb) {
+          const leftPercent = 5 + (index / (COMMANDS_DATASET.length - 1)) * 55;
+          scrollThumb.style.left = `${leftPercent}%`;
+        }
+
+        if (currentViewMode === 'spread') {
+          // Page 1 is single recto spread
+          if (pageNumber === 1) {
+            const singlePair = document.createElement('div');
+            singlePair.className = 'spread-pair-container';
+            singlePair.appendChild(clone);
+            mount.appendChild(singlePair);
+          } else if (isVerso) {
+            // Start of a 2-page facing spread
+            currentPair = document.createElement('div');
+            currentPair.className = 'spread-pair-container';
+            currentPair.appendChild(clone);
+
+            // Add central binding spine crease
+            const spine = document.createElement('div');
+            spine.className = 'spread-spine-crease no-print';
+            currentPair.appendChild(spine);
+          } else {
+            // Right-hand side of the spread
+            if (currentPair) {
+              currentPair.appendChild(clone);
+              mount.appendChild(currentPair);
+              currentPair = null;
+            } else {
+              const singlePair = document.createElement('div');
+              singlePair.className = 'spread-pair-container';
+              singlePair.appendChild(clone);
+              mount.appendChild(singlePair);
+            }
+          }
+        } else {
+          mount.appendChild(clone);
+        }
+      });
+
+      // Append leftover pair if any
+      if (currentPair) {
+        mount.appendChild(currentPair);
+      }
+
+      console.log(`Rendered ${COMMANDS_DATASET.length} interior notes with facing pagination.`);
+    }
+
+    /* --------------------------------------------------------------------------
+       HUD CONTROLS: View Mode, Zoom, Theme & Print Filters
+       ========================================================================== */
+    let currentZoom = 1.15;
+
+    function applyZoom(zoomVal) {
+      currentZoom = Math.min(Math.max(zoomVal, 0.7), 2.2);
+      const container = document.getElementById('notepad-container');
+      if (container) {
+        container.style.zoom = currentZoom;
+      }
+      const indicator = document.getElementById('zoom-indicator');
+      if (indicator) {
+        indicator.textContent = Math.round(currentZoom * 100) + '%';
+      }
+    }
+
+    function adjustZoom(delta) {
+      applyZoom(currentZoom + delta);
+    }
+
+    function resetZoom() {
+      applyZoom(1.15);
+    }
+
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const container = document.getElementById('notepad-container');
+      const btnSpread = document.getElementById('btn-view-spread');
+      const btnSingle = document.getElementById('btn-view-single');
+      const btnGrid = document.getElementById('btn-view-grid');
+
+      if (btnSpread) btnSpread.classList.toggle('active', mode === 'spread');
+      if (btnSingle) btnSingle.classList.toggle('active', mode === 'single');
+      if (btnGrid) btnGrid.classList.toggle('active', mode === 'grid');
+
+      if (mode === 'spread') {
+        container.className = 'view-book-spread';
+      } else if (mode === 'single') {
+        container.className = 'view-single';
+      } else {
+        container.className = 'view-spread';
+      }
+
+      renderInteriorPages();
+      // Re-apply filter in case filter was set
+      const currentFilter = document.body.getAttribute('data-print-filter') || 'all';
+      setFilter(currentFilter);
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      const btnDark = document.getElementById('btn-theme-dark');
+      const btnLight = document.getElementById('btn-theme-light');
+      const btnPink = document.getElementById('btn-theme-pink');
+      const btnLightPink = document.getElementById('btn-theme-light-pink');
+      if (btnDark) btnDark.classList.toggle('active', theme === 'dark');
+      if (btnLight) btnLight.classList.toggle('active', theme === 'light');
+      if (btnPink) btnPink.classList.toggle('active', theme === 'pink');
+      if (btnLightPink) btnLightPink.classList.toggle('active', theme === 'light-pink');
+
+      renderNyhelContributionGraph();
+    }
+
+    function setFilter(filter) {
+      document.body.setAttribute('data-print-filter', filter);
+      document.getElementById('btn-filter-all').classList.toggle('active', filter === 'all');
+      document.getElementById('btn-filter-covers').classList.toggle('active', filter === 'covers');
+      document.getElementById('btn-filter-notes').classList.toggle('active', filter === 'notes');
+
+      // Update on-screen visibility based on filter
+      const coverFront = document.getElementById('page-cover-front');
+      const coverBack = document.getElementById('page-cover-back');
+      const dailyNotes = document.querySelectorAll('.daily-note-page');
+      const spreadPairs = document.querySelectorAll('.spread-pair-container');
+
+      if (filter === 'covers') {
+        if (coverFront) coverFront.style.display = 'block';
+        if (coverBack) coverBack.style.display = 'block';
+        dailyNotes.forEach(el => el.style.display = 'none');
+        spreadPairs.forEach(el => {
+          if (!el.contains(coverFront) && !el.contains(coverBack)) {
+            el.style.display = 'none';
+          }
+        });
+      } else if (filter === 'notes') {
+        if (coverFront) coverFront.style.display = 'none';
+        if (coverBack) coverBack.style.display = 'none';
+        dailyNotes.forEach(el => el.style.display = 'block');
+        spreadPairs.forEach(el => el.style.display = 'flex');
+      } else {
+        if (coverFront) coverFront.style.display = 'block';
+        if (coverBack) coverBack.style.display = 'block';
+        dailyNotes.forEach(el => el.style.display = 'block');
+        spreadPairs.forEach(el => el.style.display = 'flex');
+      }
+    }
+
+    // Keyboard Shortcuts for Zooming
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === '+' || e.key === '=') {
+        adjustZoom(0.1);
+      } else if (e.key === '-' || e.key === '_') {
+        adjustZoom(-0.1);
+      } else if (e.key === '0') {
+        resetZoom();
+      }
+    });
+
+    // Initialize on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNyhelContributionGraph();
+      renderInteriorPages();
+      applyZoom(1.15);
+    });
+  </script>
+</body>
+</html>
